@@ -5,6 +5,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -104,7 +105,7 @@ PluginComponent {
         Row {
             spacing: Theme.spacingXS
 
-            DankIcon {
+            DIcon {
                 name: "inventory_2"
                 size: root.iconSize
                 color: root.storeSizeGB > root.gcThresholdGB ? Theme.error : Theme.primary
@@ -145,7 +146,7 @@ PluginComponent {
                 visible: root.showStoreSize
             }
 
-            DankIcon {
+            DIcon {
                 name: "check"
                 size: root.iconSize * 0.8
                 color: root.canCompareVersions ? (root.isUpToDate ? Theme.success : Theme.warning) : Theme.error
@@ -159,7 +160,7 @@ PluginComponent {
         Column {
             spacing: Theme.spacingXS
 
-            DankIcon {
+            DIcon {
                 name: "inventory_2"
                 size: root.iconSize
                 color: root.storeSizeGB > root.gcThresholdGB ? Theme.error : Theme.primary
@@ -182,7 +183,7 @@ PluginComponent {
                 visible: root.showStoreSize
             }
 
-            DankIcon {
+            DIcon {
                 name: "check"
                 size: root.iconSize * 0.8
                 color: root.canCompareVersions ? (root.isUpToDate ? Theme.success : Theme.warning) : Theme.error
@@ -222,7 +223,7 @@ PluginComponent {
                                 anchors.centerIn: parent
                                 spacing: Theme.spacingXS
 
-                                DankIcon {
+                                DIcon {
                                     name: "history"
                                     size: 32
                                     color: Theme.primary
@@ -256,7 +257,7 @@ PluginComponent {
                                 anchors.centerIn: parent
                                 spacing: Theme.spacingXS
 
-                                DankIcon {
+                                DIcon {
                                     name: "storage"
                                     size: 32
                                     color: root.storeSizeGB > root.gcThresholdGB ? Theme.error : Theme.primary
@@ -298,7 +299,7 @@ PluginComponent {
                                 width: parent.width
                                 spacing: Theme.spacingS
 
-                                DankIcon {
+                                DIcon {
                                     name: root.canCompareVersions ? (root.isUpToDate ? "check_circle" : "update") : "error"
                                     size: Theme.iconSize
                                     color: root.canCompareVersions ? (root.isUpToDate ? Theme.success : Theme.warning) : Theme.error
@@ -368,7 +369,7 @@ PluginComponent {
                             anchors.centerIn: parent
                             spacing: Theme.spacingS
 
-                            DankIcon {
+                            DIcon {
                                 name: "warning"
                                 size: Theme.iconSize
                                 color: Theme.onErrorContainer
@@ -404,7 +405,7 @@ PluginComponent {
                                 width: parent.width
                                 spacing: Theme.spacingS
 
-                                DankButton {
+                                DButton {
                                     width: (parent.width - Theme.spacingS * 2) / 3
                                     text: "Refresh"
                                     iconName: "refresh"
@@ -414,7 +415,7 @@ PluginComponent {
                                     }
                                 }
 
-                                DankButton {
+                                DButton {
                                     width: (parent.width - Theme.spacingS * 2) / 3
                                     text: root.operationRunning && root.runningOperation === "rebuild" ? "Building..." : "Rebuild"
                                     iconName: "build"
@@ -426,7 +427,7 @@ PluginComponent {
                                     }
                                 }
 
-                                DankButton {
+                                DButton {
                                     width: (parent.width - Theme.spacingS * 2) / 3
                                     text: root.operationRunning && root.runningOperation === "gc" ? "Running..." : "GC"
                                     iconName: "cleaning_services"
@@ -494,7 +495,7 @@ PluginComponent {
                                 height: 1
                             }
 
-                            DankButton {
+                            DButton {
                                 id: cancelButton
                                 text: "Cancel"
                                 iconName: "cancel"
@@ -508,7 +509,7 @@ PluginComponent {
                                 }
                             }
 
-                            DankButton {
+                            DButton {
                                 id: clearButton
                                 text: "Clear"
                                 iconName: "close"
